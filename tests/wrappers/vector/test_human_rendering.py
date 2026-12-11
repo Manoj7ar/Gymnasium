@@ -23,6 +23,20 @@ def test_num_envs_screen_size(env_id, num_envs, screen_size):
     envs.close()
 
 
+def test_screen_size_roundoff():
+    """A window can fit the frames even when intermediate scaling rounds up."""
+    envs = HumanRendering(
+        gym.make_vec("CartPole-v1", num_envs=2, render_mode="rgb_array"),
+        screen_size=(1280, 880),
+    )
+    try:
+        envs.reset(seed=123)
+        assert envs.window is not None
+        assert envs.window.get_size() == (1280, 880)
+    finally:
+        envs.close()
+
+
 def test_render_modes():
     envs = HumanRendering(
         gym.make_vec("CartPole-v1", num_envs=3, render_mode="rgb_array_list")
